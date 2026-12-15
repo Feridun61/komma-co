@@ -1,6 +1,6 @@
 // Service Worker: macht die App offline nutzbar.
 // Wenn du Dateien änderst, erhöhe die Versionsnummer, damit das iPhone die neuen Dateien lädt.
-const VERSION = 'komma-co-v1';
+const VERSION = 'komma-co-v2';
 const DATEIEN = [
   './',
   './index.html',

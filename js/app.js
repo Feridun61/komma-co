@@ -92,7 +92,7 @@
     const pd = S.einstellung('pruefung');
     if (pd) {
       const tage = Math.round((new Date(pd) - new Date(tag)) / 86400000);
-      if (tage >= 0) pruefung = '<span class="chip">📅 noch ' + tage + ' Tage</span>';
+      if (tage >= 0) pruefung = '<span class="chip">📅 ' + (tage === 0 ? 'heute ist Prüfung' : tage === 1 ? 'noch 1 Tag' : 'noch ' + tage + ' Tage') + '</span>';
     }
     const groesse = S.einstellung('rundengroesse');
     const fertig = heuteT.runde;
@@ -106,7 +106,7 @@
         </div>
       </div>
       <div class="chips">
-        <span class="chip">🔥 ${serie} ${serie === 1 ? 'Tag' : 'Tage'} Serie</span>
+        <span class="chip">🔥 Serie: ${serie} ${serie === 1 ? 'Tag' : 'Tage'}</span>
         <span class="chip">⭐ ${d.punkte} Punkte</span>
         ${pruefung}
       </div>
@@ -362,7 +362,7 @@
           <div class="reihe">
             <div><b>+${runde.punkte + bonus}</b><div class="leise">Punkte${bonus ? ' (inkl. Bonus)' : ''}</div></div>
             <div><b>${runde.besteFolge}</b><div class="leise">beste Folge</div></div>
-            <div><b>🔥 ${S.serie()}</b><div class="leise">Tage Serie</div></div>
+            <div><b>🔥 ${S.serie()}</b><div class="leise">${S.serie() === 1 ? 'Tag' : 'Tage'} in Folge</div></div>
           </div>
         </div>
         ${schwach.length ? '<div class="karte" style="text-align:left"><b>Hier lohnt sich Üben:</b><ul style="margin:8px 0 0;padding-left:20px">' + schwach.map((x) => '<li>' + esc(DATEN.kategorien[x.k].name) + '</li>').join('') + '</ul></div>' : ''}
@@ -611,7 +611,7 @@
         <b>Lernkartei (Leitner-Fächer)</b>
         <p class="leise">Richtig beantwortet → ein Fach weiter. Falsch → zurück in Fach 1.</p>
         <div class="kisten">${kisten.map((k, i) => '<div><b>' + k + '</b><small>Fach ' + (i + 1) + '</small></div>').join('')}</div>
-        <p class="leise" style="margin:10px 0 0">${neu} Aufgaben hast du noch nie gesehen.</p>
+        <p class="leise" style="margin:10px 0 0">${neu === 0 ? 'Du hast schon alle Aufgaben gesehen.' : neu === 1 ? '1 Aufgabe hast du noch nie gesehen.' : neu + ' Aufgaben hast du noch nie gesehen.'}</p>
       </div>
       <h2>Trefferquote pro Kategorie</h2>
       <div class="karte">
